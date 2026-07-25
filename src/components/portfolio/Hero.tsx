@@ -1,11 +1,11 @@
-import heroImg from "@/assets/hero-image.png";
+import heroImg from "@/assets/photo.png";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 
 export function Hero() {
   return (
     <section id="home" className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-2">
-        <div  className="-translate-y-9">
+        <div className="-translate-y-9">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs text-muted-foreground shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             Available for internships · Pune, India
@@ -18,7 +18,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
-            Food Technologist · B.Tech student at MIT ADT University. Building safer, better products
+            Food Technologist · B.Tech student at MIT-ADT University. Building safer, better products
             through HACCP, quality assurance, and thoughtful process design.
           </p>
 
@@ -51,7 +51,7 @@ export function Hero() {
             alt="Illustrated portrait of Vaishnavi Dhamal, food technologist"
             width={1024}
             height={1280}
-          className="relative mx-auto w-full max-w-[428px]"
+            className="relative mx-auto w-full max-w-[425px]"
           />
         </div>
       </div>
