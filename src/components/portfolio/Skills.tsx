@@ -1,0 +1,56 @@
+import { SectionHeader } from "./SectionHeader";
+import { Beaker, FlaskConical, MonitorSmartphone, Users } from "lucide-react";
+
+const groups = [
+  {
+    icon: FlaskConical,
+    title: "Technical",
+    skills: ["HACCP", "GMP / GHP", "QA / QC", "CCP Monitoring", "Food Processing"],
+  },
+  {
+    icon: Beaker,
+    title: "Laboratory",
+    skills: ["Microbiological Analysis", "Food Quality Testing", "Documentation"],
+  },
+  {
+    icon: Users,
+    title: "Soft Skills",
+    skills: ["Communication", "Teamwork", "Problem Solving", "Time Management"],
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Computer",
+    skills: ["MS Office", "Canva", "Internet Research"],
+  },
+];
+
+export function Skills() {
+  return (
+    <section id="skills" className="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeader
+        eyebrow="Toolkit"
+        title="Skills across the lab bench and the production floor."
+      />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {groups.map(({ icon: Icon, title, skills }) => (
+          <div
+            key={title}
+            className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-accent"
+          >
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/20 text-primary">
+              <Icon className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{title}</h3>
+            <ul className="mt-3 space-y-1.5">
+              {skills.map((s) => (
+                <li key={s} className="text-sm text-muted-foreground">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
