@@ -1,3 +1,4 @@
+import { useInView } from "@/hooks/useInView";
 import { SectionHeader } from "./SectionHeader";
 
 const items = [
@@ -21,14 +22,24 @@ const items = [
   },
 ];
 
+const staggerClasses = ["stagger-1", "stagger-2", "stagger-3", "stagger-4"];
+
 export function Education() {
+  const [ref, inView] = useInView();
+
   return (
     <section id="education" className="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeader eyebrow="Education" title="Foundations built one course at a time." />
-      <div className="relative border-l border-border pl-8">
-        {items.map((it) => (
-          <div key={it.degree} className="relative mb-10 last:mb-0">
-            <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-accent" />
+      <div className={inView ? "animate-fade-up" : "opacity-0"}>
+        <SectionHeader eyebrow="Education" title="Foundations built one course at a time." />
+      </div>
+
+      <div ref={ref} className="relative border-l border-border pl-8">
+        {items.map((it, i) => (
+          <div
+            key={it.degree}
+            className={`relative mb-10 last:mb-0 ${staggerClasses[i] ?? ""} ${inView ? "animate-slide-right" : "opacity-0"}`}
+          >
+            <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-accent transition-transform duration-300 hover:scale-125" />
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
               {it.year}
             </p>

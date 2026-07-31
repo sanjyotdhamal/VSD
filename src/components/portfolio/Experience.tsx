@@ -1,3 +1,4 @@
+import { useInView } from "@/hooks/useInView";
 import { SectionHeader } from "./SectionHeader";
 import { Briefcase } from "lucide-react";
 
@@ -17,17 +18,25 @@ const items = [
 ];
 
 export function Experience() {
+  const [ref, inView] = useInView();
+
   return (
     <section id="experience" className="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeader
-        eyebrow="Experience"
-        title="Roles that shaped my professional journey."
-      />
-      <div className="relative border-l border-border pl-8">
-        {items.map((it) => (
-          <div key={it.role + it.org} className="relative mb-10 last:mb-0">
+      <div className={inView ? "animate-fade-up" : "opacity-0"}>
+        <SectionHeader
+          eyebrow="Experience"
+          title="Roles that shaped my professional journey."
+        />
+      </div>
+
+      <div ref={ref} className="relative border-l border-border pl-8">
+        {items.map((it, i) => (
+          <div
+            key={it.role + it.org}
+            className={`relative mb-10 last:mb-0 stagger-${i + 1} ${inView ? "animate-slide-right" : "opacity-0"}`}
+          >
             {/* Timeline dot */}
-            <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-accent" />
+            <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-accent transition-transform duration-300 hover:scale-125" />
 
             {/* Period */}
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">

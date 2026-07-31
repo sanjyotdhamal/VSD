@@ -56,11 +56,10 @@ export function Nav() {
                 )}
                 <a
                   href={l.href}
-                  className={`text-sm font-medium transition-colors hover:text-primary ${
-                    active === l.href
-                      ? "text-primary font-semibold"
-                      : "text-muted-foreground"
-                  }`}
+                  className={`text-sm font-medium transition-colors hover:text-primary ${active === l.href
+                    ? "text-primary font-semibold"
+                    : "text-muted-foreground"
+                    }`}
                 >
                   {l.label}
                 </a>
@@ -91,8 +90,8 @@ export function Nav() {
           className="flex items-center gap-1 rounded-full border border-border/60 px-3 py-2 shadow-lg"
           style={{
             background: "oklch(0.985 0.005 85 / 0.75)",
-            backdropFilter: "blur(20px) saturate(160%)",
-            WebkitBackdropFilter: "blur(20px) saturate(160%)",
+            backdropFilter: "blur(5px) saturate(140%)",
+            WebkitBackdropFilter: "blur(5px) saturate(120%)",
             boxShadow:
               "0 4px 24px -4px oklch(0.24 0.03 260 / 0.12), 0 1px 4px oklch(0.24 0.03 260 / 0.06)",
           }}
@@ -101,11 +100,10 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
-                active === l.href
-                  ? "bg-primary text-primary-foreground shadow-sm"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${active === l.href
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
             >
               {l.label}
             </a>

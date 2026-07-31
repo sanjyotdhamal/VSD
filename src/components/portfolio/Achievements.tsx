@@ -1,3 +1,4 @@
+import { useInView } from "@/hooks/useInView";
 import { SectionHeader } from "./SectionHeader";
 import { Award, Medal, Trophy } from "lucide-react";
 
@@ -20,19 +21,24 @@ const items = [
 ];
 
 export function Achievements() {
+  const [ref, inView] = useInView();
+
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeader
-        eyebrow="Achievements"
-        title="Wins on the ground and in the classroom."
-      />
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        {items.map(({ icon: Icon, ...it }) => (
+      <div className={inView ? "animate-fade-up" : "opacity-0"}>
+        <SectionHeader
+          eyebrow="Achievements"
+          title="Wins on the ground and in the classroom."
+        />
+      </div>
+
+      <div ref={ref} className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {items.map(({ icon: Icon, ...it }, i) => (
           <div
             key={it.title}
-            className="flex items-start gap-4 rounded-2xl border border-border bg-card p-6"
+            className={`group flex items-start gap-4 rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-accent hover:-translate-y-1 hover:shadow-md stagger-${i + 1} ${inView ? "animate-fade-up" : "opacity-0"}`}
           >
-            <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-primary">
+            <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-primary transition-transform duration-300 group-hover:scale-110">
               <Icon className="h-5 w-5" />
             </div>
             <div>

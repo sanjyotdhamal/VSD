@@ -1,3 +1,4 @@
+import { useInView } from "@/hooks/useInView";
 import { SectionHeader } from "./SectionHeader";
 
 const groups = [
@@ -38,16 +39,26 @@ const groups = [
   },
 ];
 
+const staggerClasses = ["stagger-1", "stagger-2", "stagger-3", "stagger-4"];
+
 export function Certifications() {
+  const [ref, inView] = useInView();
+
   return (
     <section id="certifications" className="mx-auto max-w-6xl px-6 py-24">
-      <SectionHeader
-        eyebrow="Trainings & Certifications"
-        title="Learning that goes beyond the syllabus."
-      />
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {groups.map((g) => (
-          <div key={g.provider} className="rounded-2xl border border-border bg-card p-6">
+      <div className={inView ? "animate-fade-up" : "opacity-0"}>
+        <SectionHeader
+          eyebrow="Trainings & Certifications"
+          title="Learning that goes beyond the syllabus."
+        />
+      </div>
+
+      <div ref={ref} className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {groups.map((g, i) => (
+          <div
+            key={g.provider}
+            className={`group rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-accent hover:-translate-y-0.5 hover:shadow-md ${staggerClasses[i] ?? ""} ${inView ? "animate-scale-in" : "opacity-0"}`}
+          >
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="font-display text-lg font-semibold text-foreground">
                 {g.provider}
@@ -57,12 +68,12 @@ export function Certifications() {
               )}
             </div>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {g.items.map((i) => (
+              {g.items.map((item) => (
                 <li
-                  key={i}
-                  className="rounded-full border border-border bg-background px-3 py-1 text-xs text-foreground"
+                  key={item}
+                  className="rounded-full border border-border bg-background px-3 py-1 text-xs text-foreground transition-colors hover:border-accent hover:bg-accent/10"
                 >
-                  {i}
+                  {item}
                 </li>
               ))}
             </ul>

@@ -4,6 +4,7 @@ import { Hero } from "@/components/portfolio/Hero";
 import { ProcessRibbon } from "@/components/portfolio/ProcessRibbon";
 import { About } from "@/components/portfolio/About";
 import { Education } from "@/components/portfolio/Education";
+import { Experience } from "@/components/portfolio/Experience";
 import { Skills } from "@/components/portfolio/Skills";
 import { Certifications } from "@/components/portfolio/Certifications";
 import { Projects } from "@/components/portfolio/Projects";
@@ -40,6 +41,7 @@ function Index() {
       <ProcessRibbon />
       <About />
       <Education />
+      <Experience />
       <Skills />
       <Certifications />
       <Projects />
