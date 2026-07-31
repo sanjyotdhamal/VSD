@@ -1,0 +1,68 @@
+import { SectionHeader } from "./SectionHeader";
+import { Briefcase } from "lucide-react";
+
+const items = [
+  {
+    period: "Aug 2025 – Present · 1 yr",
+    role: "Treasurer",
+    org: "Alpha Cell · MIT School of Food Technology",
+    type: "Full-time · On-site",
+    location: "Pune District, Maharashtra, India",
+    bullets: [
+      "Managing financial records and budgets for Alpha Cell activities.",
+      "Coordinating events and ensuring smooth financial operations.",
+      "Building leadership, teamwork, and organizational skills through active participation.",
+    ],
+  },
+];
+
+export function Experience() {
+  return (
+    <section id="experience" className="mx-auto max-w-6xl px-6 py-24">
+      <SectionHeader
+        eyebrow="Experience"
+        title="Roles that shaped my professional journey."
+      />
+      <div className="relative border-l border-border pl-8">
+        {items.map((it) => (
+          <div key={it.role + it.org} className="relative mb-10 last:mb-0">
+            {/* Timeline dot */}
+            <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-accent" />
+
+            {/* Period */}
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              {it.period}
+            </p>
+
+            {/* Role */}
+            <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+              {it.role}
+            </h3>
+
+            {/* Org + type */}
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-sm text-primary">
+                <Briefcase className="h-3.5 w-3.5" />
+                {it.org}
+              </span>
+              <span className="text-xs text-muted-foreground">· {it.type}</span>
+            </div>
+
+            {/* Location */}
+            <p className="mt-0.5 text-xs text-muted-foreground">{it.location}</p>
+
+            {/* Bullet points */}
+            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+              {it.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
