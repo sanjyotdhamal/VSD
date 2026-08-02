@@ -53,7 +53,7 @@
   --muted: oklch(0.94 0.01 85);
   --muted-foreground: oklch(0.5 0.02 260);
   /* Sage/olive accent */
-  --accent: oklch(50.688% 0.10771 258.605);
+  --accent: oklch(49.083% 0.09568 47.44);
   --accent-foreground: oklch(0.22 0.04 260);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);

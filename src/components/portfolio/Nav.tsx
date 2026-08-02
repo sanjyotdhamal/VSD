@@ -17,13 +17,13 @@ export function Nav() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 60);
+      setScrolled(window.scrollY > 40);
 
       // Determine active section based on scroll position
       const sections = links.map((l) => l.href.replace("#", ""));
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
-        if (el && window.scrollY >= el.offsetTop - 120) {
+        if (el && window.scrollY >= el.offsetTop - 140) {
           setActive(`#${sections[i]}`);
           break;
         }
@@ -36,80 +36,56 @@ export function Nav() {
   }, []);
 
   return (
-    <>
-      {/* ── TOP BAR (before scroll) ── */}
-      <header
-        className="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+    <header className="fixed inset-x-0 top-0 z-50 flex justify-center pointer-events-none transition-all duration-500 ease-out pt-0 sm:pt-2 md:pt-4 px-2 sm:px-4">
+      <nav
+        className={`pointer-events-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          scrolled
+            ? "w-full max-w-3xl rounded-full border border-border/70 bg-card/70 backdrop-blur-3xl px-3 py-2 shadow-2xl shadow-foreground/8 ring-1 ring-black/5"
+            : "w-full max-w-6xl rounded-2xl md:rounded-full border border-border/40 bg-background/60 backdrop-blur-2xl px-5 py-3.5 shadow-xs"
+        }`}
         style={{
-          opacity: scrolled ? 0 : 1,
-          pointerEvents: scrolled ? "none" : "auto",
-          transform: scrolled ? "translateY(-100%)" : "translateY(0)",
+          backdropFilter: scrolled ? "blur(10px) saturate(150%)" : "blur(14px) saturate(150%)",
+          WebkitBackdropFilter: scrolled ? "blur(10px) saturate(150%)" : "blur(14px) saturate(150%)",
         }}
       >
-        <nav className="mx-auto flex max-w-6xl items-center justify-between border-b border-border/60 px-6 py-4 bg-background/80 backdrop-blur-sm">
-          {/* Left: nav links separated by dots */}
-          <ul className="hidden items-center gap-0 md:flex">
-            {links.map((l, i) => (
-              <li key={l.href} className="flex items-center">
-                {i > 0 && (
-                  <span className="mx-3 h-1 w-1 rounded-full bg-muted-foreground/40" />
-                )}
+        {/* Nav Links */}
+        <ul className="flex items-center justify-center gap-0.5 sm:gap-1 mx-auto md:mx-0 overflow-x-auto no-scrollbar py-0.5 px-1">
+          {links.map((l) => {
+            const isActive = active === l.href;
+            return (
+              <li key={l.href}>
                 <a
                   href={l.href}
-                  className={`text-sm font-medium transition-colors hover:text-primary ${active === l.href
-                    ? "text-primary font-semibold"
-                    : "text-muted-foreground"
-                    }`}
+                  className={`relative rounded-full font-medium transition-all duration-300 inline-block whitespace-nowrap ${
+                    scrolled
+                      ? "px-2.5 sm:px-3 py-1 text-xs"
+                      : "px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm"
+                  } ${
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-xs font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  }`}
                 >
                   {l.label}
                 </a>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
 
-          {/* Right: CTA */}
-          <a
-            href="mailto:sndhamal64@gmail.com"
-            className="hidden rounded-full border border-border bg-card px-5 py-2 text-sm font-medium text-foreground shadow-sm transition-all hover:bg-primary hover:text-primary-foreground hover:border-primary md:inline-flex"
-          >
-            Get in Touch
-          </a>
-        </nav>
-      </header>
-
-      {/* ── FLOATING PILL (after scroll) ── */}
-      <div
-        className="fixed inset-x-0 top-5 z-50 flex justify-center transition-all duration-500"
-        style={{
-          opacity: scrolled ? 1 : 0,
-          pointerEvents: scrolled ? "auto" : "none",
-          transform: scrolled ? "translateY(0)" : "translateY(-16px)",
-        }}
-      >
-        <nav
-          className="flex items-center gap-1 rounded-full border border-border/60 px-3 py-2 shadow-lg"
-          style={{
-            background: "oklch(0.985 0.005 85 / 0.75)",
-            backdropFilter: "blur(5px) saturate(140%)",
-            WebkitBackdropFilter: "blur(5px) saturate(120%)",
-            boxShadow:
-              "0 4px 24px -4px oklch(0.24 0.03 260 / 0.12), 0 1px 4px oklch(0.24 0.03 260 / 0.06)",
-          }}
+        {/* Right CTA Button */}
+        <a
+          href="#contact"
+          className={`inline-flex items-center justify-center rounded-full font-medium transition-all duration-300 ${
+            scrolled
+              ? "px-3.5 py-1 text-xs border border-border bg-background text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-2xs"
+              : "px-4 py-1.5 text-xs sm:text-sm border border-border/80 bg-card text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-xs"
+          }`}
         >
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${active === l.href
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </>
+          Get in Touch
+        </a>
+      </nav>
+    </header>
   );
 }
+
