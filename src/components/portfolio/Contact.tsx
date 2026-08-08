@@ -19,8 +19,7 @@ export function Contact() {
           nutritious, and well-made.
         </h2>
         <p className={`mt-4 max-w-xl text-base leading-relaxed text-muted-foreground stagger-3 ${inView ? "animate-fade-up" : "opacity-0"}`}>
-          Open to internships in beverage processing, product development, and quality
-          assurance. The fastest way to reach me is email.
+          Currently interning at Mapro Foods Pvt Ltd. Open to collaborative industry projects, full-time opportunities, and professional networking. The fastest way to reach me is email.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">

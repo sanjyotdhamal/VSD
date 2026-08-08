@@ -5,23 +5,23 @@ import { Beaker, FlaskConical, MonitorSmartphone, Users } from "lucide-react";
 const groups = [
   {
     icon: FlaskConical,
-    title: "Technical",
-    skills: ["HACCP", "GMP / GHP", "QA / QC", "CCP Monitoring", "Food Processing"],
+    title: "Technical & Processing",
+    skills: ["HACCP", "GMP / GHP", "QA / QC", "CCP Monitoring", "Food Processing (Jams, Confectionery & Bakery)"],
   },
   {
     icon: Beaker,
-    title: "Laboratory",
-    skills: ["Microbiological Analysis", "Food Quality Testing", "Documentation"],
+    title: "Laboratory & R&D",
+    skills: ["Microbiological Analysis", "Food Quality Testing", "R&D Product Testing", "Process Documentation"],
   },
   {
     icon: Users,
     title: "Soft Skills",
-    skills: ["Communication", "Teamwork", "Problem Solving", "Time Management"],
+    skills: ["Communication", "Teamwork", "Problem Solving", "Workplace Ethics"],
   },
   {
     icon: MonitorSmartphone,
-    title: "Computer",
-    skills: ["MS Office", "Canva", "Internet Research"],
+    title: "Computer & Regulatory",
+    skills: ["FSSAI Regulatory Operations", "MS Office", "Canva", "Internet Research"],
   },
 ];
 

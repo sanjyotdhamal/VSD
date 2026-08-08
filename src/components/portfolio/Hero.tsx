@@ -67,7 +67,7 @@ export function Hero() {
             {/* Badge */}
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs text-muted-foreground shadow-sm animate-fade-up stagger-1">
               <span className="h-1.5 w-1.5 rounded-full bg-accent animate-blink" />
-              Available for internships · Pune, India
+              Interning at Mapro Foods Pvt Ltd · Shendurjane, Wai, Maharashtra
             </span>
 
             {/* Heading */}

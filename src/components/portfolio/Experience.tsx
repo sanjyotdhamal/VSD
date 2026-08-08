@@ -4,6 +4,19 @@ import { Briefcase } from "lucide-react";
 
 const items = [
   {
+    period: "Jul 2026 – Present · Ongoing",
+    role: "Food Technology Intern",
+    org: "Mapro Foods Pvt Ltd",
+    type: "Internship · On-site",
+    location: "Shendurjane, Wai, Maharashtra",
+    bullets: [
+      "Falero & Jelly (15 Days): Studied production processes, machinery, packaging, and conducted on-line quality checks.",
+      "Mazaana (15 Days): Studied chocolate processing and machinery; performed quality checks, packaging, and audit documentation.",
+      "QC Laboratory (Present): Conducting sensory, acidity, and KMS testing; performing on-line quality checks across multiple production departments.",
+      "Maintaining QC documentation with practical exposure to HACCP, GMP, food safety, and FSSAI requirements.",
+    ],
+  },
+  {
     period: "Aug 2025 – Present · 1 yr",
     role: "Treasurer",
     org: "Alpha Cell · MIT School of Food Technology",

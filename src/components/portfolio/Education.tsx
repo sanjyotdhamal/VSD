@@ -6,7 +6,7 @@ const items = [
     year: "2023 — 2027",
     degree: "Bachelor of Technology, Food Technology",
     school: "School of Food Technology, MIT ADT University, Pune",
-    detail: "CGPA 8.60 · Expected graduation 2027",
+    detail: "CGPA 8.66 · Expected graduation 2027",
   },
   {
     year: "2021 — 2022",

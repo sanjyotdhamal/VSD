@@ -33,9 +33,8 @@ export function About() {
             food trustworthy.
           </p>
           <p>
-            I'm currently seeking an internship where I can apply what I've learned in food
-            processing, quality control, and food safety, and grow alongside a team that takes
-            craft and hygiene seriously.
+            I'm currently undergoing hands-on industry training as a Student Intern at Mapro Foods Pvt Ltd,
+            applying core principles of food processing, quality control (QC), HACCP compliance, and R&D operations.
           </p>
         </div>
 
