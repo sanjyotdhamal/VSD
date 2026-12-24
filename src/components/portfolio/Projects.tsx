@@ -7,7 +7,7 @@ const projects = [
     icon: Leaf,
     tag: "Ongoing · Product Development",
     title: "Layered Functional Nachos with Moringa & Beetroot",
-    body: "Formulating a snack that pairs consumer acceptability with real nutritional lift. Working through recipe iterations, nutritional analysis, and sensory feedback to land on a version that people actually want to reach for.",
+    body: "Formulating a snack that pairs consumer acceptability with real nutritional lift. Made with a blend of maize, wheat and ragi flour. Beetroot was added to reduce the bitterness of moringa and improve taste and appearance. Working through recipe iterations, nutritional analysis, and sensory feedback to land on a version that people actually want to reach for.",
   },
   {
     icon: Plane,

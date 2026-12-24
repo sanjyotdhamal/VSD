@@ -33,7 +33,7 @@ export function About() {
             food trustworthy.
           </p>
           <p>
-            I'm currently undergoing hands-on industry training as a Student Intern at Mapro Foods Pvt Ltd,
+            I completed hands-on industry training as a Student Intern at Mapro Foods Pvt Ltd,
             applying core principles of food processing, quality control (QC), HACCP compliance, and R&D operations.
           </p>
         </div>

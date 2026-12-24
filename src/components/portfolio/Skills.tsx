@@ -6,12 +6,27 @@ const groups = [
   {
     icon: FlaskConical,
     title: "Technical & Processing",
-    skills: ["HACCP", "GMP / GHP", "QA / QC", "CCP Monitoring", "Food Processing (Jams, Confectionery & Bakery)"],
+    skills: [
+      "HACCP",
+      "FSSC 22000",
+      "GMP / GHP",
+      "QA / QC",
+      "CCP Monitoring",
+      "Food Processing (Jams, Confectionery & Bakery)",
+      "Food Packaging",
+      "Flavours and Ingredients",
+    ],
   },
   {
     icon: Beaker,
     title: "Laboratory & R&D",
-    skills: ["Microbiological Analysis", "Food Quality Testing", "R&D Product Testing", "Process Documentation"],
+    skills: [
+      "Microbiological Analysis",
+      "Food Quality Testing",
+      "Sensory Evaluation",
+      "R&D Product Testing",
+      "Process Documentation",
+    ],
   },
   {
     icon: Users,
@@ -21,7 +36,14 @@ const groups = [
   {
     icon: MonitorSmartphone,
     title: "Computer & Regulatory",
-    skills: ["FSSAI Regulatory Operations", "MS Office", "Canva", "Internet Research"],
+    skills: [
+      "FSSAI Regulatory Operations",
+      "Supply Chain Management",
+      "Procurement",
+      "MS Office",
+      "Canva",
+      "Internet Research",
+    ],
   },
 ];
 

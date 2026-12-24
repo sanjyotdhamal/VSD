@@ -10,7 +10,7 @@ const groups = [
       "Introduction to FSSC 22000",
       "FSSAI Labelling & Display Guidelines",
       "Food Traceability & Mock Recall",
-      "Introduction to HACCP",
+      "Fundamentals of HACCP Implementation",
     ],
   },
   {
@@ -20,13 +20,16 @@ const groups = [
   {
     provider: "Coursera",
     items: [
-      "Food and Beverage Management",
-      "Understanding Food Regulations and Food Labelling",
-      "International Supply Chains and Logistics",
-      "Introduction to Sensory Science",
-      "Wine Tasting: Sensory Techniques",
+      "Food and Beverage Management (Università Bocconi)",
+      "Understanding Food Regulations and Food Labelling (University of Illinois)",
+      "International Supply Chains and Logistics (University of Colorado Boulder)",
+      "Introduction to Sensory Science (University of California, Davis)",
+      "Wine Tasting: Sensory Techniques (University of California, Davis)",
       "Plant Based Diets",
-      "Introduction to Artificial Intelligence",
+      "Introduction to Artificial Intelligence (IBM)",
+      "Generative AI: Prompt Engineering Basics (IBM)",
+      "Generative AI: Introduction and Applications (IBM)",
+      "Cyber Security: Application of AI (Macquarie University)",
     ],
   },
   {

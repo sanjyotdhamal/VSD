@@ -13,6 +13,13 @@ const items = [
     certificate: "/uisp_certificate.pdf",
   },
   {
+    icon: Award,
+    year: "",
+    title: "Certificate of Excellence for Outstanding Attendance (Semester V)",
+    subtitle: "",
+    certificate: "",
+  },
+  {
     icon: Medal,
     year: "2025",
     title: "Silver Medal · VSM Cricket Tournament",
@@ -61,10 +68,12 @@ export function Achievements() {
               </div>
               <div className="flex flex-1 flex-col justify-between gap-3 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                    {it.year}
-                  </p>
-                  <h3 className="mt-1 text-sm font-medium leading-snug text-foreground">
+                  {it.year && (
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                      {it.year}
+                    </p>
+                  )}
+                  <h3 className={`${it.year ? "mt-1" : ""} text-sm font-medium leading-snug text-foreground`}>
                     {it.title}
                   </h3>
                   {it.subtitle && (

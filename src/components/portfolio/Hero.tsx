@@ -64,14 +64,8 @@ export function Hero() {
       <section id="home" className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-2">
           <div className="-translate-y-9">
-            {/* Badge */}
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs text-muted-foreground shadow-sm animate-fade-up stagger-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-blink" />
-              Interning at Mapro Foods Pvt Ltd · Shendurjane, Wai, Maharashtra
-            </span>
-
             {/* Heading */}
-            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight text-foreground md:text-7xl animate-fade-up stagger-2">
+            <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-foreground md:text-7xl animate-fade-up stagger-2">
               From Farm
               <br />
               <span className="text-primary">to Formulation.</span>

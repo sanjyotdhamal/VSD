@@ -4,7 +4,7 @@ import { Briefcase } from "lucide-react";
 
 const items = [
   {
-    period: "Jul 2026 – Present · Ongoing",
+    period: "Jul 2026 – Oct 2026",
     role: "Food Technology Intern",
     org: "Mapro Foods Pvt Ltd",
     type: "Internship · On-site",
@@ -12,8 +12,9 @@ const items = [
     bullets: [
       "Falero & Jelly (15 Days): Studied production processes, machinery, packaging, and conducted on-line quality checks.",
       "Mazaana (15 Days): Studied chocolate processing and machinery; performed quality checks, packaging, and audit documentation.",
-      "QC Laboratory (Present): Conducting sensory, acidity, and KMS testing; performing on-line quality checks across multiple production departments.",
-      "Maintaining QC documentation with practical exposure to HACCP, GMP, food safety, and FSSAI requirements.",
+      "Bakery, Snackery & Jam Divisions: Studied production processes, machinery, and packaging, and performed on-line quality checks.",
+      "QC Laboratory: Conducted sensory, acidity, KMS testing, and water quality analysis; performed on-line quality checks across multiple production departments.",
+      "Maintained QC documentation with practical exposure to HACCP, GMP, food safety, and FSSAI requirements.",
     ],
   },
   {
@@ -27,6 +28,22 @@ const items = [
       "Coordinating events and ensuring smooth financial operations.",
       "Building leadership, teamwork, and organizational skills through active participation.",
     ],
+  },
+  {
+    period: "",
+    role: "Captain",
+    org: "MIT SoFT Girls Cricket Team",
+    type: "",
+    location: "",
+    bullets: ["Led the team in practices and intercollegiate tournaments."],
+  },
+  {
+    period: "",
+    role: "NSS Volunteer",
+    org: "MIT ADT University",
+    type: "",
+    location: "",
+    bullets: ["Took part in community service and social awareness activities."],
   },
 ];
 
@@ -52,12 +69,14 @@ export function Experience() {
             <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-accent transition-transform duration-300 hover:scale-125" />
 
             {/* Period */}
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-              {it.period}
-            </p>
+            {it.period && (
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                {it.period}
+              </p>
+            )}
 
             {/* Role */}
-            <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+            <h3 className={`${it.period ? "mt-2" : ""} font-display text-xl font-semibold text-foreground`}>
               {it.role}
             </h3>
 
@@ -67,11 +86,11 @@ export function Experience() {
                 <Briefcase className="h-3.5 w-3.5" />
                 {it.org}
               </span>
-              <span className="text-xs text-muted-foreground">· {it.type}</span>
+              {it.type && <span className="text-xs text-muted-foreground">· {it.type}</span>}
             </div>
 
             {/* Location */}
-            <p className="mt-0.5 text-xs text-muted-foreground">{it.location}</p>
+            {it.location && <p className="mt-0.5 text-xs text-muted-foreground">{it.location}</p>}
 
             {/* Bullet points */}
             <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
